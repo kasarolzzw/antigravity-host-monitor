@@ -1,0 +1,18 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "always",
+  "display_name": "Host Monitor",
+  "description": "Real-time CPU, memory, disk, network I/O, uptime, and load monitor for localhost and optional remote SSH Linux hosts.",
+  "has_web_ui": true,
+  "ui_config": {
+    "display_name": "Host Monitor",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Host Monitor"
+      }
+    ]
+  }
+}
