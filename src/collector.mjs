@@ -365,7 +365,13 @@ export class MetricsCollector {
     this.hostStore = hostStore;
     this.states = new Map();
     const uid = typeof process.getuid === 'function' ? process.getuid() : 'user';
-    this.controlDir = path.join(os.tmpdir(), `agy-hm-${uid}`);
+    const candidateControlDir = path.join(os.tmpdir(), `agy-hm-${uid}`);
+    // Unix domain sockets have a 104-byte sun_path limit on macOS (108 on Linux),
+    // and OpenSSH ControlPath expands %C to 40 hex chars plus ".sock" and a temp suffix.
+    this.controlDir =
+      process.platform !== 'win32' && candidateControlDir.length + 46 > 80
+        ? path.join('/tmp', `agy-hm-${uid}`)
+        : candidateControlDir;
     this.controlDirReady = false;
     this.timer = null;
     this.lastActivityAt = 0;
